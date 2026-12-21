@@ -1,0 +1,13 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Lean build output and downloaded Mathlib (several GB)
+lean/.lake/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk

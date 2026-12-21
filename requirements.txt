@@ -1,0 +1,11 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+cvxpy>=1.4
+clarabel>=0.6
+notebook>=7.0
+# Only for LPV_MRC_unbalanced_disk_MuJoCo.ipynb (tested with MuJoCo 4.0.1); Pillow writes the GIFs
+mujoco>=4.0
+pillow>=9.0
+# Optional, faster and more accurate SDP solver (free academic licence: https://www.mosek.com/products/academic-licenses/)
+# mosek>=10.0
