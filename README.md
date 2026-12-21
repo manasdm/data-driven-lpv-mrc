@@ -1,10 +1,10 @@
 # Direct data-driven model-reference control for LPV systems
 
-Code and machine-checked proofs for the paper
+Python codes and machine-checked proofs in Lean 4 for the paper
 
 > M. Mejari, M. Banitalebi Dehkordi, D. Piga,
 > *Direct data-driven model-reference control for LPV systems with finite data stability verification*,
->  provisionally accepted to Automatica. (see \preprint) 
+>  provisionally accepted to Automatica. (preprint in the `paper' folder) 
 
 <p align="center">
   <img src="figures/MuJoCo_closed_loop_runtime.gif" width="100%" alt="Unbalanced disk in MuJoCo, controlled by the LPV controller designed from data">
