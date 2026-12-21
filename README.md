@@ -11,7 +11,7 @@ Python codes and machine-checked proofs in Lean 4 for the paper
 </p>
 <p align="center"><em>An unbalanced disk simulated in the MuJoCo physics engine, controlled by an LPV controller designed from noisy data only (no model). Right, from top: angle and reference, angular velocity, deviation from the desired (reference-model) response, motor voltage.</em></p>
 
-## What problem is solved? LPV and Model Reference Controller directly from data.
+## What problem is solved? LPV Model Reference Controller directly from data.
 
 Many nonlinear systems, such as the unbalanced disk above, can be represented as *linear parameter-varying* (LPV): their dynamics depend on a measured *scheduling parameter* $p_t$.
 
