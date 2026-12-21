@@ -4,18 +4,18 @@ Code and machine-checked proofs for the paper
 
 > M. Mejari, M. Banitalebi Dehkordi, D. Piga,
 > *Direct data-driven model-reference control for LPV systems with finite data stability verification*,
-> submitted to Automatica (manuscript 25-1508).
+>  provisionally accepted to Automatica. (see \preprint) 
 
 <p align="center">
   <img src="figures/MuJoCo_closed_loop_runtime.gif" width="100%" alt="Unbalanced disk in MuJoCo, controlled by the LPV controller designed from data">
 </p>
 <p align="center"><em>An unbalanced disk simulated in the MuJoCo physics engine, controlled by an LPV controller designed from noisy data only (no model). Right, from top: angle and reference, angular velocity, deviation from the desired (reference-model) response, motor voltage.</em></p>
 
-## What problem is solved?
+## What problem is solved? LPV and Model Reference Controller directly from data.
 
-Many systems behave differently depending on an operating condition that can be measured. For the disk above, gravity pulls harder or softer depending on the angle. Such systems are *linear parameter-varying* (LPV): their dynamics depend on a measured *scheduling signal* $p_t$.
+Many nonlinear systems, such as the unbalanced disk above, can be represented as *linear parameter-varying* (LPV): their dynamics depend on a measured *scheduling parameter* $p_t$.
 
-We want a controller
+We want a parameter-varying controller
 
 $$u_t = \mathcal{K}_x(p_t)\,x_t + \mathcal{K}_r(p_t)\,r_t$$
 
@@ -24,9 +24,9 @@ that makes the closed loop behave like a **reference model** chosen by the user 
 ## How? The method in four steps
 
 1. **Collect data.** Run the system twice with the same input. The second run provides *instrumental variables*: since its noise is independent of the first run's noise, it removes the bias that measurement noise would otherwise cause.
-2. **Solve one convex problem.** The controller is written directly in terms of a few averaged data matrices, so the design is a semidefinite program (SDP) whose size does not grow with the amount of data. It minimizes the mismatch with the reference model, and stability is imposed through a Lyapunov function that also depends on the scheduling signal.
-3. **Read off the controller.** The controller gains follow in closed form from the solution of the SDP. No model is identified at any point.
-4. **Check stability with finite data.** With finitely many noisy samples a small noise term remains. Its size is bounded from the data with a prescribed probability (the bound shrinks as 1/T). A single linear matrix inequality then either *certifies* that the designed controller is stabilizing, or is imposed *during* the design to make the controller robustly stabilizing by construction.
+2. **Solve one convex problem.** The controller is written directly in terms of data matrices, so the design is a semidefinite program (SDP) whose size does not grow with the amount of data. It minimizes the mismatch with the reference model, and stability is imposed through a Lyapunov function that also depends on the scheduling signal.
+3. **Compute the controller.** The controller gains follow in closed form from the solution of the SDP. No model is identified at any point.
+4. **Check stability with finite data.** With finitely many noisy samples a  noise term remains. Its size is bounded from the data with a prescribed probability (the bound shrinks as 1/T). A single linear matrix inequality then either *certifies* that the designed controller is stabilizing, or is imposed *during* the design to make the controller robustly stabilizing by construction.
 
 The paper proves that this works: the design is consistent as the amount of data grows (the noise effect vanishes), and the finite-data certificate holds with probability at least $1-\delta$.
 
@@ -54,10 +54,8 @@ jupyter nbconvert --to notebook --execute --inplace LPV_MRC_unbalanced_disk_MuJo
 
 (or open the notebooks with `jupyter notebook` and run all cells). Each notebook takes about one minute with MOSEK. The last cell of `LPV_MRC_paper_results.ipynb` compares every number with the value printed in the paper.
 
-**Solvers.** The SDPs are solved with [CVXPY](https://www.cvxpy.org). If [MOSEK](https://www.mosek.com) is installed and licensed (free academic licences), it is used; otherwise the open-source solver CLARABEL is used, with SCS as a fallback. The numbers in the paper were obtained with MOSEK. The design results (Table 1, Figs. 1–3) are the same with CLARABEL to 3–4 digits. The finite-data certificate LMIs are numerically delicate: with CLARABEL/SCS they may end with "no certificate (numerical failure)", so MOSEK is needed to reproduce those results.
-
-**MuJoCo.** `pip install mujoco` (tested with MuJoCo 4.0.1). Offscreen rendering (the animations) needs OpenGL; on a headless Linux machine set `MUJOCO_GL=egl` (or `osmesa`). The model can be explored interactively with `python -m mujoco.viewer --mjcf=unbalanced_disk.xml`.
-
+**Solvers.** The SDPs are solved with [CVXPY](https://www.cvxpy.org). If [MOSEK](https://www.mosek.com) is installed and licensed (free academic licences), it is used; otherwise the open-source solver CLARABEL is used, with SCS as a fallback. The numbers in the paper were obtained with MOSEK. 
+**MuJoCo.** `pip install mujoco` (tested with MuJoCo 4.0.1). Offscreen rendering (the animations) needs OpenGL.
 **Your own data.** With the routines of the paper notebook (Section 1), provide the input `u` (m × T), the noisy states of two experiments with the same input and initial state, `x` and `x_iv` (each n × (T+1)), the scheduling signal `p` (s × T), the vertices of the scheduling set `p_vert` (s × n_v) and the reference model `A_M`, `B_M` (lists of s matrices of size n × n):
 
 ```python
@@ -109,10 +107,10 @@ The full correspondence, the two assumed results and the formalization choices a
 
 ```bibtex
 @article{mejari_lpv_mrc,
-  author  = {Mejari, M. and Banitalebi Dehkordi, M. and Piga, D.},
+  author  = {Mejari, M. and Dehkordi, M. B. and Piga, D.},
   title   = {Direct data-driven model-reference control for {LPV} systems with finite data stability verification},
   journal = {Automatica},
-  note    = {Under review}
+  note    = {provisionally accepted}
 }
 ```
 
